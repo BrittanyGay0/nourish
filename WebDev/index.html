@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nourish</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: #f7f3e9;
+      color: #86a86a;
+      line-height: 1.6;
+    }
+
+    #root {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #2d5016;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: lowercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hero {
+      min-height: 70vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("foodimage.png");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-color: #2d5016;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      margin: 0;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    section {
+      padding: 50px 8%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2d5016;
+      font-size: 32px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .food-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .price {
+      color: #2d5016;
+      font-weight: bold;
+    }
+
+    button {
+      background: #2d5016;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #467522;
+    }
+
+    #cart {
+      margin-top: 25px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .cart-row {
+      display: grid;
+      grid-template-columns: 1fr 80px 80px 90px;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-row button {
+      background: #b13b2e;
+      padding: 7px;
+    }
+
+    .gallery-box {
+      max-width: 800px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.4s ease;
+    }
+
+    .slides img {
+      min-width: 100%;
+      height: 420px;
+      object-fit: contain;
+      object-position: center;
+      background: #f7f3e9;
+    }
+
+    .gallery-buttons {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .about-text {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      font-size: 19px;
+      line-height: 1.75;
+      padding: 0 12px;
+    }
+
+    .contact-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 350px;
+      border: 0;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    textarea {
+      height: 120px;
+    }
+
+    footer {
+      background: #82a37e;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    footer a {
+      color: #cfe5b0;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-wrap: wrap;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        margin-top: 15px;
+        flex-direction: column;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .menu-grid,
+      .contact-area {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-row {
+        grid-template-columns: 1fr;
+      }
+
+      .slides img {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+  <script>
+    const renew = React.createElement;
+    const { useState } = React;
+
+    const menuItems = [
+      {name:'Harvest Bowl', description: 'Fresh vegetables, grains, and tahini sauce.', price: 8.5 },
+      {name:'Green Wrap', description: 'Avocado, cucumber, sprouts, and herb dressing.', price: 7.0 },
+      {name:'Mushroom Bowl', description: 'Rice, mushrooms, edamame, and miso sauce.', price: 9.5 },
+      {name:'Ginger Juice', description: 'Apple, carrot, lemon, turmeric, and ginger.', price: 6.0 },
+      {name:'Fruit Cup', description: 'Seasonal organic fruit with mint.', price: 4.0 },
+      {name:'Date Bites', description: 'Dates, cacao, almond flour, and coconut.', price: 4.5 }
+    ];
+
+    const galleryImages = [
+      {src:'foodimage1.png', alt: 'Salad Bowl' },
+      {src:'foodimage2.png', alt: 'Wrap' },
+      {src:'foodimage3.png', alt: 'Juice' },
+      {src:'foodimage4.png', alt: 'Harvest Bowl' },
+      {src:'foodimage5.png', alt: 'Chia Pudding' },
+      {src:'foodimage6.png', alt: 'Soup' }
+    ];
+
+    function App() {
+      const [page, setPage] = useState('home');
+      const [cart, setCart] = useState([]);
+      const [slideIndex, setSlideIndex] = useState(0);
+      const [menuOpen, setMenuOpen] = useState(false);
+
+      const changePage = (pageName) => {
+        setPage(pageName);
+        setMenuOpen(false);
+      };
+
+      const addToCart = (item) => {
+        setCart((currentCart) => {
+          const existing = currentCart.find((product) => product.name === item.name);
+          if (existing) {
+            return currentCart.map((product) =>
+              product.name === item.name
+                ? { ...product, quantity: product.quantity + 1 }
+                : product
+            );
+          }
+          return [...currentCart, { ...item, quantity: 1 }];
+        });
+      };
+
+      const removeItem = (name) => {
+        setCart((currentCart) => currentCart.filter((product) => product.name !== name));
+      };
+
+      const decrementQuantity = (name) => {
+        setCart((currentCart) =>
+          currentCart
+            .map((product) =>
+              product.name === name
+                ? { ...product, quantity: product.quantity - 1 }
+                : product
+            )
+            .filter((product) => product.quantity > 0)
+        );
+      };
+
+      const clearCart = () => setCart([]);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      const changeSlide = (direction) => {
+        setSlideIndex((currentIndex) => {
+          const next = currentIndex + direction;
+          if (next < 0) return galleryImages.length - 1;
+          if (next >= galleryImages.length) return 0;
+          return next;
+        });
+      };
+
+      const handleSubmit = (event) => {
+        event.preventDefault();
+        alert('Message sent!');
+      };
+
+      const navLinks = [
+        {name:'Home', id: 'home' },
+        {name:'Menu', id: 'menu' },
+        {name:'Gallery', id: 'gallery' },
+        {name:'About', id: 'about' },
+        {name:'Contact', id: 'contact' }
+      ];
+
+      const menuCards = menuItems.map((item) =>
+        renew('div', { key: item.name, className:'food-card'},
+          renew('h3', null, item.name),
+          renew('p', null, item.description),
+          renew('p', { className:'price'}, `$${item.price.toFixed(2)}`),
+          renew('button', { onClick: () => addToCart(item) }, 'Add to Cart')
+        )
+      );
+
+      const cartRows = cart.length === 0
+        ? 'Your cart is empty.'
+        : cart.map((item) =>
+            renew('div', { key: item.name, className: 'cart-row' },
+              renew('span', null, item.name),
+              renew('span', null, `$${item.price.toFixed(2)}`),
+              renew('div', { style: { display: 'flex', gap: '8px', alignItems: 'center' } },
+                renew('button', { onClick: () => decrementQuantity(item.name), style: { padding: '5px 8px' } }, '-'),
+                renew('span', null, `${item.quantity}`),
+                renew('button', { onClick: () => addToCart(item) }, '+')
+              ),
+              renew('button', { onClick: () => removeItem(item.name) }, 'Remove')
+            )
+          );
+
+      const gallerySlides = renew('div', {
+        className: 'slides',
+        style: { transform: `translateX(-${slideIndex * 100}%)` }
+      },
+        ...galleryImages.map((image) => renew('img', { key: image.src, src: image.src, alt: image.alt }))
+      );
+
+      return renew(React.Fragment, null,
+        renew('header', null,
+          renew('div', {className:'logo'}, 'nourish'),
+          renew('div', {className:'hamburger', onClick: () => setMenuOpen((open) => !open) }, 'Menu'),
+          renew('nav', {className:menuOpen ? 'show' : '' },
+            ...navLinks.map((link) =>
+              renew('a', {
+                key: link.id,
+                href: '#',
+                onClick: (e) => { e.preventDefault(); changePage(link.id); }
+              }, link.name)
+            )
+          )
+        ),
+        renew('section', {className: `hero page ${page === 'home' ? 'active' : ''}` },
+          renew('div', null,
+            renew('h1', null, 'nourish'),
+            renew('p', null, 'Fresh organic food at affordable prices.')
+          )
+        ),
+        renew('section', {className: `page ${page === 'menu' ? 'active' : ''}` },
+          renew('h2', null, 'Menu'),
+          renew('div', { className: 'menu-grid' }, ...menuCards),
+          renew('div', { id: 'cart' },
+            renew('h3', null, 'Shopping Cart'),
+            renew('div', { id: 'cart-items' }, cartRows),
+            renew('h3', null, `Total: $${total.toFixed(2)}`),
+            renew('button', { onClick: clearCart }, 'Clear Cart')
+          )
+        ),
+        renew('section', {className: `page ${page === 'gallery' ? 'active' : ''}` },
+          renew('h2', null, 'Gallery'),
+          renew('div', {className: 'gallery-box'}, gallerySlides),
+          renew('div', {className: 'gallery-buttons'},
+            renew('button', { onClick: () => changeSlide(-1) }, 'Previous'),
+            renew('button', { onClick: () => changeSlide(1) }, 'Next')
+          )
+        ),
+        renew('section', {className: `page ${page === 'about' ? 'active' : ''}`},
+          renew('h2', null, 'About Us'),
+          renew('p', {className: 'about-text'}, 'Nourish started as a small family restaurant in Brooklyn. Our goal is to make healthy organic meals fresh, and affordable. We use local vegetables and prepare our food every morning.')
+        ),
+        renew('section', { className: `page ${page === 'contact' ? 'active' : ''}`},
+          renew('h2', null, 'Contact'),
+          renew('div', { className: 'contact-area'},
+            renew('iframe', {
+              title: 'Map of Williamsburg Brooklyn',
+              src: 'https://www.google.com/maps?q=Williamsburg%20Brooklyn%20NY&output=embed'
+            }),
+            renew('form', { onSubmit: handleSubmit },
+              renew('label',null, 'Name', renew('input', { type: 'text', required: true})),
+              renew('label',null, 'Email', renew('input', { type: 'email', required: true})),
+              renew('label',null, 'Message', renew('textarea', { required: true})),
+              renew('button', { type: 'submit' }, 'Send Message')
+            )
+          )
+        ),
+        renew('div', { style: {flexGrow: 1} }),
+        renew('footer', null,
+          renew('p', null,
+            'Follow us: ',
+            renew('a', {href: 'https://facebook.com' }, 'Facebook'), ' | ',
+            renew('a', {href: 'https://instagram.com' }, 'Instagram'), ' | ',
+            renew('a', {href: 'https://tiktok.com' }, 'TikTok')
+          ),
+          renew('p', null, 'Hours: Monday - Friday 7 AM - 4 PM | Saturday - Sunday 8 AM - 2 PM')
+        )
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(renew(App));
+  </script>
+</body>
+</html>
